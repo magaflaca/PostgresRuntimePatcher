@@ -1,0 +1,15 @@
+bin/
+obj/
+publish/
+artifacts/
+.vs/
+.vscode/
+*.user
+*.suo
+*.nupkg
+*.snupkg
+TestResults/
+libs/*.dll
+libs/*.xml
+libs/*.pdb
+!libs/.gitkeep

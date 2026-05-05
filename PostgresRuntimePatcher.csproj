@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>PostgresRuntimePatcher</AssemblyName>
+    <RootNamespace>PostgresRuntimePatcher</RootNamespace>
+    <Version>1.0.1</Version>
+    <Authors>@isawicca</Authors>
+    <Description>Runtime SQL compatibility patcher for TShock PostgreSQL servers.</Description>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+  </PropertyGroup>
+
+  <Target Name="ValidateLocalReferences" BeforeTargets="ResolveReferences">
+    <Error Condition="!Exists('libs/OTAPI.dll')" Text="Missing libs/OTAPI.dll" />
+    <Error Condition="!Exists('libs/TerrariaServer.dll')" Text="Missing libs/TerrariaServer.dll" />
+    <Error Condition="!Exists('libs/TShockAPI.dll')" Text="Missing libs/TShockAPI.dll" />
+  </Target>
+
+  <ItemGroup>
+    <PackageReference Include="Lib.Harmony" Version="2.4.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="OTAPI">
+      <HintPath>libs/OTAPI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="TerrariaServer">
+      <HintPath>libs/TerrariaServer.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="TShockAPI">
+      <HintPath>libs/TShockAPI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+</Project>
